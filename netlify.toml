@@ -1,0 +1,13 @@
+[build]
+  publish = "site"
+  edge_functions = "netlify/edge-functions"
+
+[[edge_functions]]
+  function = "forum-proxy"
+  path = "/forum/*"
+
+[[redirects]]
+  from = "/forum/*"
+  to = "https://abc123.discourse.group/:splat"
+  status = 200
+  force = true
